@@ -1,0 +1,16 @@
+obj-m      := mocc$(MAKE) V=0 -C $(KDIR) SUBDIRS=$(PWD) modules $(PROJECT_C_FLAGS)
+
+PWD = $(shell pwd)
+
+default:
+	@echo --------------------------------------
+	@echo pwd = $(PWD)
+	@echo CURRENT = $(CURRENT)
+	@echo KDIR = $(KDIR)
+	make -C $(KDIR) SUBDIRS=$(PWD) modules
+
+test:
+	gcc test-mocca.c -o test-mocca -lpthread
+
+clean:
+	-rm -f *.o *.ko .*.cmd .*.flags *.mod.c
