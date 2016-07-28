@@ -4,7 +4,7 @@
 SRC := $(shell pwd)
 
 obj-m += mocca_usb.o
-CFLAGS_hdm_usb.o := -I$(src)/../../aim-network/files/ -I$(src)/../../mostcore/files 
+CFLAGS_mocca_usb.o := -I$(src)/../include/
 
 all:
 	$(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules
